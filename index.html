@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Wars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            perspective: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .crawl {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .crawl-content {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            max-width: 800px;
+            color: #feda4a;
+            font-size: 24px;
+            line-height: 1.8;
+            text-align: justify;
+            transform-origin: 50% 100%;
+            animation: crawl 30s linear infinite;
+        }
+
+        .episode {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: #4a9bd1;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        .text {
+            text-indent: 40px;
+        }
+
+        @keyframes crawl {
+            0% {
+                bottom: -100%;
+                transform: rotateX(20deg);
+            }
+            100% {
+                bottom: 100%;
+                transform: rotateX(25deg);
+            }
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="crawl">
+            <div class="crawl-content">
+                <div class="episode">EPISODE 0</div>
+                <div class="title">ATTACK OF THE FRONTEND</div>
+                <div class="text">
+                    When there is no more hope. When Winter is coming. When the White Walkers prepare to break down the Wall and JAVA can no longer stop them ...<br><br>
+                    Comes he - Javascript. 
+                    Lord of untyped data and components, he does not give up technical tasks "to do nicely" and is not afraid of calculations on the user side. But he comes not alone, having 3 of his faithful friends with him: jQuery, React.js and Node.js. 
+                    But an even greater danger is looming in the form of the dark lords C++ and C#.
+                    And the forces of light have formed an alliance to defeat all the dark forces of the galaxy.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="soundtrack" autoplay loop>
+        <source src="starwarsound.mp3" type="audio/mpeg">
+        <source src="starwarsound.wav" type="audio/wav">
+        <source src="starwarsound.ogg" type="audio/ogg">
+    </audio>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        const starCount = 200;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Handle audio autoplay (some browsers require user interaction)
+        const audio = document.getElementById('soundtrack');
+        
+        // Try to play audio
+        const playPromise = audio.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.log('Autoplay prevented. Click to play audio.');
+                // If autoplay fails, play on first user interaction
+                document.body.addEventListener('click', function() {
+                    audio.play();
+                }, { once: true });
+            });
+        }
+    </script>
+</body>
+</html>
